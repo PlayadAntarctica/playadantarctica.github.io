@@ -6,30 +6,105 @@
   <title>Playa d'Antarctica</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <div class="container">
 
+    <!-- BANNIÈRE -->
     <a href="../../" class="banner-link">
-  <img src="../../banner.png" alt="Playa d'Antarctica" class="banner">
-</a>
-<br>   
-    <body>
-      <body>
-        <body>
-          <body>
-            <br>
-    <ul class="projets">
-  <li><a href="projets/bang-query/">!?</a></li>
+      <img src="../../banner.png" alt="Playa d'Antarctica" class="banner">
+    </a>
 
-    </ul>
-    
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
+    <!-- LIENS DES PROJETS -->
+    <nav class="projets">
+      <a href="grise-mine/">Grise Mine</a>
+      <a href="gui-fm/">Gui.fm</a>
+      <a href="villegiature/">Villegiature</a>
+    </nav>
 
-    <p><i>Playa d'Antarctica - 2026</i></p>
+    <!-- FEED CHRONOLOGIQUE -->
+    <main class="feed">
+
+      <!-- PUBLICATION -->
+      <article class="post" data-date="2026-12-28">
+
+        <div class="post-meta">
+          <time datetime="2026-12-28">28.12.2026</time>
+          <span class="post-project">Grise Mine</span>
+        </div>
+
+        <h2>Titre de la publication</h2>
+
+        <p>
+          Description de la publication.
+        </p>
+
+        <img src="images/image1.jpg" alt="Illustration">
+
+      </article>
+
+
+      <!-- PUBLICATION -->
+      <article class="post" data-date="2026-12-25">
+
+        <div class="post-meta">
+          <time datetime="2026-12-25">25.12.2026</time>
+          <span class="post-project">Gui.fm</span>
+        </div>
+
+        <h2>Titre du morceau</h2>
+
+        <p>
+          Description du morceau.
+        </p>
+
+        <video controls preload="metadata">
+          <source src="videos/clip.mp4" type="video/mp4">
+        </video>
+
+      </article>
+
+
+      <!-- PUBLICATION -->
+      <article class="post" data-date="2026-12-20">
+
+        <div class="post-meta">
+          <time datetime="2026-12-20">20.12.2026</time>
+          <span class="post-project">Villegiature</span>
+        </div>
+
+        <h2>Nouvelle publication</h2>
+
+        <p>
+          Description de la publication.
+        </p>
+
+      </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p><i>Playa d'Antarctica - 2026</i></p>
+    </footer>
+
   </div>
+
+  <!-- TRI CHRONOLOGIQUE AUTOMATIQUE -->
+  <script>
+    const feed = document.querySelector(".feed");
+
+    const posts = Array.from(
+      feed.querySelectorAll(".post")
+    );
+
+    posts.sort((a, b) => {
+      return b.dataset.date.localeCompare(a.dataset.date);
+    });
+
+    posts.forEach(post => feed.appendChild(post));
+  </script>
+
 </body>
 </html>
