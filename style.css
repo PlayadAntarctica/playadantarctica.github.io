@@ -1,42 +1,30 @@
-/* GENERAL */
-
 body {
   margin: 0;
-  background: #fff;
-  color: #111;
-  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
 }
 
 .container {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 70px 20px;
 }
 
-/* BANNIÈRE */
-
-.banner-link {
-  display: block;
-  text-align: center;
-}
-
-.banner {
-  max-width: 100%;
-  height: auto;
-}
-
-/* NAVIGATION */
+/* LIENS HORIZONTAUX */
 
 .projets {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin: 35px 0 50px;
+  gap: 45px;
+  margin-bottom: 80px;
 }
 
 .projets a {
-  color: inherit;
+  color: black;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .projets a:hover {
@@ -45,71 +33,39 @@ body {
 
 /* FEED */
 
-.feed {
-  width: 100%;
-}
-
-/* ARTICLES */
-
 .post {
-  margin-bottom: 50px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid #ddd;
+  margin-bottom: 65px;
 }
 
-.post-meta {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  font-size: 12px;
-  color: #777;
-}
-
-.post-project {
-  font-weight: bold;
+.post time {
+  font-size: 13px;
 }
 
 .post h2 {
-  font-size: 22px;
-  margin: 15px 0;
+  font-size: 18px;
+  font-weight: normal;
+  margin: 10px 0;
 }
 
 .post p {
-  line-height: 1.7;
+  margin: 8px 0;
+  line-height: 1.5;
 }
 
 .post img,
 .post video {
-  display: block;
   max-width: 100%;
   height: auto;
-  margin-top: 20px;
-}
-
-.post video {
-  width: 100%;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  margin-top: 70px;
-  font-size: 12px;
-  color: #777;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
-
   .projets {
-    gap: 15px;
-    flex-wrap: wrap;
+    gap: 20px;
   }
 
   .projets a {
-    font-size: 13px;
+    font-size: 14px;
   }
-
 }
