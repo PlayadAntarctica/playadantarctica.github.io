@@ -1,65 +1,115 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* GENERAL */
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #2B3F5C;
-  color: #eee;
-  line-height: 1.5;
-  padding: 40px 20px;
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
 }
 
 .container {
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
 }
 
-h1 {
-  font-size: 1.8rem;
-  font-weight: 500;
-  letter-spacing: -0.5px;
-  margin-bottom: 4px;
-}
-
-.subtitle {
-  color: #888;
-  font-size: 0.95rem;
-  margin-bottom: 40px;
-}
-
-.projets {
-  list-style: none;
-}
-
-.projets li {
-  margin-bottom: 12px;
-}
-
-.projets a {
-  color: #eee;
-  text-decoration: none;
-  font-size: 1.15rem;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
-}
-
-.projets a:hover {
-  border-bottom-color: #666;
-}
+/* BANNIÈRE */
 
 .banner-link {
   display: block;
-  margin: 0 auto 32px auto;
   text-align: center;
-  max-width: 600px;
 }
 
 .banner {
-  width: 100%;
+  max-width: 100%;
   height: auto;
+}
+
+/* NAVIGATION */
+
+.projets {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 35px 0 50px;
+}
+
+.projets a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projets a:hover {
+  text-decoration: underline;
+}
+
+/* FEED */
+
+.feed {
+  width: 100%;
+}
+
+/* ARTICLES */
+
+.post {
+  margin-bottom: 50px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid #ddd;
+}
+
+.post-meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 12px;
+  color: #777;
+}
+
+.post-project {
+  font-weight: bold;
+}
+
+.post h2 {
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+.post p {
+  line-height: 1.7;
+}
+
+.post img,
+.post video {
   display: block;
-  border-radius: 4px;
-}V
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+}
+
+.post video {
+  width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  margin-top: 70px;
+  font-size: 12px;
+  color: #777;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .projets {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .projets a {
+    font-size: 13px;
+  }
+
+}
