@@ -1,1 +1,337 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gui.fm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="radio">
+
+  <h1>Gui.fm</h1>
+
+  <!-- FRÉQUENCES -->
+  <nav class="frequences" aria-label="Fréquences radio">
+    <button class="frequence active" data-station="oldies">
+      88.1 Oldies
+    </button>
+
+    <button class="frequence" data-station="gui">
+      90.3 Gui.fm
+    </button>
+
+    <button class="frequence" data-station="bootlegs">
+      94.7 Bootlegs
+    </button>
+
+    <button class="frequence" data-station="mixtapes">
+      101.2 Mixtapes
+    </button>
+  </nav>
+
+  <!-- LECTEUR -->
+  <section class="lecteur">
+
+    <p id="station-actuelle">88.1 MHz / OLDIES</p>
+
+    <h2 id="titre-actuel">Aucun morceau</h2>
+
+    <div class="commandes">
+      <button id="precedent" aria-label="Précédent">◀◀</button>
+      <button id="lecture" aria-label="Lecture">▶</button>
+      <button id="suivant" aria-label="Suivant">▶▶</button>
+      <button id="repeter" aria-label="Répéter">↻</button>
+      <button id="aleatoire" aria-label="Aléatoire">⇄</button>
+    </div>
+
+    <!-- PROGRESSION -->
+    <div class="progression">
+      <span id="temps-actuel">0:00</span>
+      <input type="range" id="progression" min="0" max="100" value="0">
+      <span id="duree">0:00</span>
+    </div>
+
+    <!-- VOLUME -->
+    <div class="volume">
+      <label for="volume">Volume</label>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+    </div>
+
+  </section>
+
+  <!-- PLAYLIST -->
+  <section class="playlist">
+
+    <h3>Sur cette fréquence</h3>
+
+    <ul id="liste-morceaux"></ul>
+
+  </section>
+
+  <audio id="audio" preload="metadata"></audio>
+
+</main>
+
+<script>
+const stations = {
+  oldies: {
+    nom: "88.1 MHz / OLDIES",
+    morceaux: [
+      { titre: "Ancien morceau 1", fichier: "audio/oldies/morceau1.mp3" },
+      { titre: "Ancien morceau 2", fichier: "audio/oldies/morceau2.mp3" }
+    ]
+  },
+
+  gui: {
+    nom: "90.3 MHz / GUI.FM",
+    morceaux: [
+      { titre: "Morceau Gui.fm 1", fichier: "audio/gui/morceau1.mp3" }
+    ]
+  },
+
+  bootlegs: {
+    nom: "94.7 MHz / BOOTLEGS",
+    morceaux: [
+      { titre: "Bootleg 1", fichier: "audio/bootlegs/morceau1.mp3" }
+    ]
+  },
+
+  mixtapes: {
+    nom: "101.2 MHz / MIXTAPES",
+    morceaux: [
+      { titre: "Mixtape 1", fichier: "audio/mixtapes/mix1.mp3" }
+    ]
+  }
+};
+
+const audio = document.getElementById("audio");
+const titreActuel = document.getElementById("titre-actuel");
+const stationActuelle = document.getElementById("station-actuelle");
+const liste = document.getElementById("liste-morceaux");
+
+const lecture = document.getElementById("lecture");
+const precedent = document.getElementById("precedent");
+const suivant = document.getElementById("suivant");
+const repeter = document.getElementById("repeter");
+const aleatoire = document.getElementById("aleatoire");
+
+const progression = document.getElementById("progression");
+const tempsActuel = document.getElementById("temps-actuel");
+const duree = document.getElementById("duree");
+const volume = document.getElementById("volume");
+
+let station = "oldies";
+let index = 0;
+let modeAleatoire = false;
+let modeRepeter = false;
+
+function morceaux() {
+  return stations[station].morceaux;
+}
+
+function chargerMorceau() {
+  const piste = morceaux()[index];
+
+  audio.pause();
+  lecture.textContent = "▶";
+
+  if (!piste) {
+    audio.removeAttribute("src");
+    audio.load();
+    titreActuel.textContent = "Aucun morceau";
+    progression.value = 0;
+    tempsActuel.textContent = "0:00";
+    duree.textContent = "0:00";
+    return;
+  }
+
+  audio.src = piste.fichier;
+  titreActuel.textContent = piste.titre;
+
+  progression.value = 0;
+  tempsActuel.textContent = "0:00";
+  duree.textContent = "0:00";
+
+  afficherPlaylist();
+}
+
+function jouer() {
+  if (!audio.getAttribute("src")) return;
+
+  audio.play().catch(() => {
+    lecture.textContent = "▶";
+  });
+}
+
+function pause() {
+  audio.pause();
+}
+
+function suivantMorceau() {
+  const total = morceaux().length;
+  if (!total) return;
+
+  if (modeAleatoire && total > 1) {
+    let nouveauIndex;
+
+    do {
+      nouveauIndex = Math.floor(Math.random() * total);
+    } while (nouveauIndex === index);
+
+    index = nouveauIndex;
+  } else {
+    index = (index + 1) % total;
+  }
+
+  chargerMorceau();
+  jouer();
+}
+
+function precedentMorceau() {
+  const total = morceaux().length;
+  if (!total) return;
+
+  index = (index - 1 + total) % total;
+
+  chargerMorceau();
+  jouer();
+}
+
+function afficherPlaylist() {
+  liste.innerHTML = "";
+
+  morceaux().forEach((piste, i) => {
+    const li = document.createElement("li");
+    const bouton = document.createElement("button");
+
+    bouton.textContent = piste.titre;
+
+    if (i === index) {
+      bouton.classList.add("actif");
+    }
+
+    bouton.addEventListener("click", () => {
+      index = i;
+      chargerMorceau();
+      jouer();
+    });
+
+    li.appendChild(bouton);
+    liste.appendChild(li);
+  });
+}
+
+function changerStation(nouvelleStation) {
+  station = nouvelleStation;
+  index = 0;
+
+  stationActuelle.textContent = stations[station].nom;
+
+  document.querySelectorAll(".frequence").forEach(bouton => {
+    bouton.classList.toggle(
+      "active",
+      bouton.dataset.station === station
+    );
+  });
+
+  chargerMorceau();
+}
+
+function formaterTemps(secondes) {
+  if (!Number.isFinite(secondes)) return "0:00";
+
+  const minutes = Math.floor(secondes / 60);
+  const reste = Math.floor(secondes % 60);
+
+  return minutes + ":" + String(reste).padStart(2, "0");
+}
+
+/* COMMANDES */
+
+lecture.addEventListener("click", () => {
+  if (audio.paused) {
+    jouer();
+  } else {
+    pause();
+  }
+});
+
+suivant.addEventListener("click", suivantMorceau);
+precedent.addEventListener("click", precedentMorceau);
+
+aleatoire.addEventListener("click", () => {
+  modeAleatoire = !modeAleatoire;
+  aleatoire.classList.toggle("active", modeAleatoire);
+  aleatoire.setAttribute("aria-pressed", String(modeAleatoire));
+});
+
+repeter.addEventListener("click", () => {
+  modeRepeter = !modeRepeter;
+  repeter.classList.toggle("active", modeRepeter);
+  repeter.setAttribute("aria-pressed", String(modeRepeter));
+});
+
+/* AUDIO */
+
+audio.addEventListener("play", () => {
+  lecture.textContent = "❚❚";
+  lecture.setAttribute("aria-label", "Pause");
+});
+
+audio.addEventListener("pause", () => {
+  lecture.textContent = "▶";
+  lecture.setAttribute("aria-label", "Lecture");
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  duree.textContent = formaterTemps(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+  tempsActuel.textContent = formaterTemps(audio.currentTime);
+
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    progression.value = (audio.currentTime / audio.duration) * 100;
+  }
+});
+
+progression.addEventListener("input", () => {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime = (progression.value / 100) * audio.duration;
+  }
+});
+
+volume.addEventListener("input", () => {
+  audio.volume = Number(volume.value);
+});
+
+audio.addEventListener("ended", () => {
+  if (modeRepeter) {
+    audio.currentTime = 0;
+    jouer();
+  } else {
+    suivantMorceau();
+  }
+});
+
+/* FRÉQUENCES */
+
+document.querySelectorAll(".frequence").forEach(bouton => {
+  bouton.addEventListener("click", () => {
+    changerStation(bouton.dataset.station);
+  });
+});
+
+/* INITIALISATION */
+
+audio.volume = Number(volume.value);
+chargerMorceau();
+
+</script>
+
+</body>
+</html>
