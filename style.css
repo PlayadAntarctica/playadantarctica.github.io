@@ -73,3 +73,16 @@ body {
 button, input, textarea, select {
   font-family: inherit;
 }
+/* POLICE POUR TOUT LE SITE */
+
+body, button, input, textarea, select {
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* POCHETTE GRISE MINE */
+
+.post img {
+  width: 300px !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
