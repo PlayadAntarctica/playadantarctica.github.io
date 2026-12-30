@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  background: white;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+}
+
+.radio {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* FRÉQUENCES */
+
+.frequences {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 80px;
+}
+
+.frequence {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  color: black;
+}
+
+.frequence.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* LECTEUR */
+
+.lecteur {
+  text-align: center;
+}
+
+#station-actuelle {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+#titre-actuel {
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 35px;
+}
+
+/* COMMANDES */
+
+.commandes {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.commandes button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: black;
+}
+
+.commandes button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* PROGRESSION */
+
+.progression {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.progression span {
+  font-size: 12px;
+}
+
+.progression input {
+  flex: 1;
+  min-width: 0;
+  accent-color: black;
+}
+
+/* VOLUME */
+
+.volume {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 80px;
+  font-size: 13px;
+}
+
+.volume input {
+  width: 120px;
+  accent-color: black;
+}
+
+/* PLAYLIST */
+
+.playlist h3 {
+  font-size: 16px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.playlist ul {
+  list-style: none;
+  padding: 0;
+}
+
+.playlist li {
+  margin-bottom: 12px;
+}
+
+.playlist button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  color: black;
+}
+
+.playlist button:hover {
+  text-decoration: underline;
+}
+
+.playlist button.actif {
+  font-weight: bold;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .radio {
+    margin: 40px auto;
+  }
+
+  .frequences {
+    gap: 15px;
+    margin-bottom: 60px;
+  }
+
+  .commandes {
+    gap: 18px;
+  }
+}
