@@ -86,3 +86,10 @@ body, button, input, textarea, select {
   max-width: 100% !important;
   height: auto !important;
 }
+
+.post {
+  width: 300px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
