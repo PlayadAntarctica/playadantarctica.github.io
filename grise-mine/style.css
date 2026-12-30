@@ -1,47 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grise Mine</title>
-  <link rel="stylesheet" href="../style.css">
-</head>
-
-<body>
-
-  <div class="container">
-
-    <nav class="projets">
-      <a href="../grise-mine/">Grise Mine</a>
-      <a href="../gui-fm/">Gui.fm</a>
-      <a href="../villegiature/">Villegiature</a>
-    </nav>
-
-    <main class="feed">
-
-      <article class="post">
-
-        <h2>GRISE MINE - MAP (demo version)</h2>
-
-        <p>Reprise d'Helicopter Helicopter</p>
-
-        <img src="map.jpg" alt="Artwork de MAP">
-
-        <audio controls preload="metadata">
-          <source src="map.mp3" type="audio/mpeg">
-          Votre navigateur ne prend pas en charge la lecture audio.
-        </audio>
-
-        <p>
-          Version démo, en attendant l'EP "MAP MUTT VENTOLINE"<br>
-          Enregistré le 29/12/2026
-        </p>
-
-      </article>
-
-    </main>
-
-  </div>
-
-</body>
-</html>
+.post img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+.post audio {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+}
