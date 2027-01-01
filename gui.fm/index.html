@@ -36,7 +36,7 @@
   <!-- LECTEUR -->
   <section class="lecteur">
 
-    <p id="station-actuelle">88.1 MHz / OLDIES</p>
+    <p id="station-actuelle">88.1 MHz / EXP-OS</p>
 
     <h2 id="titre-actuel">Aucun morceau</h2>
 
@@ -66,7 +66,7 @@
   <!-- PLAYLIST -->
   <section class="playlist">
 
-    <h3>Sur cette fréquence</h3>
+    <h3>Liste des morceaux</h3>
 
     <ul id="liste-morceaux"></ul>
 
@@ -124,10 +124,34 @@ const tempsActuel = document.getElementById("temps-actuel");
 const duree = document.getElementById("duree");
 const volume = document.getElementById("volume");
 
-let station = "oldies";
+let station = "expos";
 let index = 0;
 let modeAleatoire = false;
 let modeRepeter = false;
+  let radioDemarree = false;
+
+function demarrerRadio() {
+  const total = morceaux().length;
+  if (!total) return;
+
+  // Choisir un morceau au hasard
+  index = Math.floor(Math.random() * total);
+
+  chargerMorceau();
+
+  // Attendre de connaître sa durée
+  audio.addEventListener("loadedmetadata", function positionAleatoire() {
+    audio.removeEventListener("loadedmetadata", positionAleatoire);
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = Math.random() * Math.max(0, audio.duration - 5);
+    }
+
+    jouer();
+  }, { once: true });
+
+  radioDemarree = true;
+}
 
 function morceaux() {
   return stations[station].morceaux;
@@ -227,7 +251,8 @@ function afficherPlaylist() {
 
 function changerStation(nouvelleStation) {
   station = nouvelleStation;
-  index = 0;
+  index = Math.floor(Math.random() * morceaux().length);
+radioDemarree = false;
 
   stationActuelle.textContent = stations[station].nom;
 
@@ -253,7 +278,9 @@ function formaterTemps(secondes) {
 /* COMMANDES */
 
 lecture.addEventListener("click", () => {
-  if (audio.paused) {
+  if (!radioDemarree) {
+    demarrerRadio();
+  } else if (audio.paused) {
     jouer();
   } else {
     pause();
