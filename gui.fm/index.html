@@ -15,6 +15,7 @@
 
   <!-- FRÉQUENCES -->
   <nav class="frequences" aria-label="Fréquences radio">
+
     <button class="frequence active" data-station="expos">
       88.0 EXP-OS
     </button>
@@ -30,6 +31,7 @@
     <button class="frequence" data-station="mashhitup">
       101.2 MASH HIT UP
     </button>
+
   </nav>
 
   <!-- LECTEUR -->
@@ -76,7 +78,9 @@
 </main>
 
 <script>
+
 const stations = {
+
   expos: {
     nom: "88.0 MHz / EXP-OS",
     morceaux: [
@@ -86,35 +90,4 @@ const stations = {
   },
 
   nostalgui: {
-    nom: "91.19 MHz / NOSTALGUI",
-    morceaux: [
-      { titre: "YöM - Vasistas (Wast is das)", fichier: "yom-vasistas.mp3" },
-      { titre: "YöM - Unité", fichier: "yom-unite.mp3" }
-    ]
-  },
-
-  poopoo: {
-    nom: "94.7 MHz / POOPOO",
-    morceaux: [
-      { titre: "Bootleg 1", fichier: "audio/bootlegs/morceau1.mp3" }
-    ]
-  },
-
-  mashhitup: {
-    nom: "101.2 MHz / MASH HIT UP",
-    morceaux: [
-      { titre: "Mixtape 1", fichier: "audio/mixtapes/mix1.mp3" }
-    ]
-  }
-};
-
-const audio = document.getElementById("audio");
-const titreActuel = document.getElementById("titre-actuel");
-const stationActuelle = document.getElementById("station-actuelle");
-const liste = document.getElementById("liste-morceaux");
-
-const lecture = document.getElementById("lecture");
-const precedent = document.getElementById("precedent");
-const suivant = document.getElementById("suivant");
-const repeter = document.getElementById("repeter");
-const aleatoire = document.getElementById
+    nom: "91.19 MHz 
