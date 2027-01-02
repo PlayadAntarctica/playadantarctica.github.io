@@ -32,8 +32,6 @@
       101.2 MASH HIT UP
     </button>
 
-    
-
   </nav>
 
   <!-- LECTEUR -->
@@ -88,13 +86,13 @@ const stations = {
     morceaux: [
       { titre: "Gui Sanchez - Chambre 46", fichier: "expos-46.mp3" },
       { titre: "Pouvoir Psychique - Invasion", fichier: "expos-invasion.mp3" },
-     { titre: "Loveless City - Theme", fichier: "expos-lovelesscity.mp3" },
-       { titre: "Dip&Dis - Alors là", fichier: "dipdis-alorsla.mp3" },
-       { titre: "Discipleen - idkwhat2do", fichier: "discipleen-idontknowwhat2do.mp3" },
-       { titre: "Discipleen - whatcanweeddo", fichier: "discipleen-whatcanweeddo.mp3" },
-       { titre: "Discipleen - Embrouille à la salle de jeux", fichier: "discipleen-embrouille.mp3" },
+      { titre: "Loveless City - Theme", fichier: "expos-lovelesscity.mp3" },
+      { titre: "Dip&Dis - Alors là", fichier: "dipdis-alorsla.mp3" },
+      { titre: "Discipleen - idkwhat2do", fichier: "discipleen-idontknowwhat2do.mp3" },
+      { titre: "Discipleen - whatcanweeddo", fichier: "discipleen-whatcanweeddo.mp3" },
+      { titre: "Discipleen - Embrouille à la salle de jeux", fichier: "discipleen-embrouille.mp3" },
       { titre: "Discipleen - Self control", fichier: "discipleen-selfcontrol.mp3" },
-      { titre: "Prawn Cracker - 669", fichier: "prawncracker-669.mp3" },
+      { titre: "Prawn Cracker - 669", fichier: "prawncracker-669.mp3" }
     ]
   },
 
@@ -109,7 +107,7 @@ const stations = {
       { titre: "GUI - La tête sous l'eau (Guillotine)", fichier: "yom-latetesousleau.mp3" },
       { titre: "GUI - Pingouineries (Interlude)", fichier: "yom-pingouineries.mp3" },
       { titre: "GUI - Jour n°11744 (Aquatique intérimaire)", fichier: "yom-journ11744.mp3" },
-      { titre: "GUI - Oiseau de malheur", fichier: "yom-oiseaudemalheur.mp3" },
+      { titre: "GUI - Oiseau de malheur", fichier: "yom-oiseaudemalheur.mp3" }
     ]
   },
 
@@ -149,6 +147,7 @@ let station = "expos";
 let index = 0;
 let modeAleatoire = false;
 let modeRepeter = false;
+let exposEnAttente = true;
 
 function morceaux() {
   return stations[station].morceaux;
@@ -167,6 +166,7 @@ function chargerMorceau() {
     progression.value = 0;
     tempsActuel.textContent = "0:00";
     duree.textContent = "0:00";
+    afficherPlaylist();
     return;
   }
 
@@ -208,6 +208,7 @@ function suivantMorceau() {
     index = (index + 1) % total;
   }
 
+  exposEnAttente = false;
   chargerMorceau();
   jouer();
 }
@@ -218,6 +219,7 @@ function precedentMorceau() {
 
   index = (index - 1 + total) % total;
 
+  exposEnAttente = false;
   chargerMorceau();
   jouer();
 }
@@ -231,12 +233,13 @@ function afficherPlaylist() {
 
     bouton.textContent = piste.titre;
 
-    if (i === index) {
+    if (!exposEnAttente && i === index) {
       bouton.classList.add("actif");
     }
 
     bouton.addEventListener("click", () => {
       index = i;
+      exposEnAttente = false;
       chargerMorceau();
       jouer();
     });
@@ -250,6 +253,8 @@ function changerStation(nouvelleStation) {
   station = nouvelleStation;
   index = 0;
 
+  exposEnAttente = (station === "expos");
+
   stationActuelle.textContent = stations[station].nom;
 
   document.querySelectorAll(".frequence").forEach(bouton => {
@@ -259,7 +264,22 @@ function changerStation(nouvelleStation) {
     );
   });
 
-  chargerMorceau();
+  if (exposEnAttente) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    titreActuel.textContent = "Aucun morceau";
+    lecture.textContent = "▶";
+
+    progression.value = 0;
+    tempsActuel.textContent = "0:00";
+    duree.textContent = "0:00";
+
+    afficherPlaylist();
+  } else {
+    chargerMorceau();
+  }
 }
 
 function formaterTemps(secondes) {
@@ -274,7 +294,18 @@ function formaterTemps(secondes) {
 /* COMMANDES */
 
 lecture.addEventListener("click", () => {
-  if (audio.paused) {
+  if (exposEnAttente && station === "expos") {
+    const total = morceaux().length;
+
+    if (!total) return;
+
+    index = Math.floor(Math.random() * total);
+    exposEnAttente = false;
+
+    chargerMorceau();
+    jouer();
+
+  } else if (audio.paused) {
     jouer();
   } else {
     pause();
@@ -350,7 +381,7 @@ document.querySelectorAll(".frequence").forEach(bouton => {
 /* INITIALISATION */
 
 audio.volume = Number(volume.value);
-chargerMorceau();
+changerStation("expos");
 
 </script>
 
