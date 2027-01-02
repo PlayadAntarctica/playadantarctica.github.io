@@ -1,4 +1,4 @@
-/* BASE */
+/* GENERAL */
 
 body {
   margin: 0;
@@ -8,108 +8,96 @@ body {
   font-size: 16px;
 }
 
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
-}
-
-/* CONTENEUR PRINCIPAL */
-
-.container,
-.radio {
+.container {
   max-width: 600px;
   margin: 0 auto;
-  padding: 70px 20px;
+  padding: 0 20px;
+}
+
+/* EN-TÊTE */
+
+.entete {
+  text-align: center;
+  margin-top: 60px;
+  margin-bottom: 70px;
+}
+
+.entete h1 {
+  font-size: 24px;
+  font-weight: normal;
+  margin: 0 0 60px;
 }
 
 /* LIENS HORIZONTAUX */
 
-.projets,
-.frequences {
+.projets {
   display: flex;
   justify-content: center;
-  gap: 45px;
-  margin-bottom: 80px;
+  align-items: center;
+  gap: 30px;
 }
 
-.projets a,
-.frequences a {
+.projets a {
   color: black;
   text-decoration: none;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-.projets a:hover,
-.frequences a:hover {
+.projets a:hover {
   text-decoration: underline;
 }
 
-/* FEED CHRONOLOGIQUE */
+/* FEED */
 
 .feed {
-  text-align: left;
+  width: 100%;
 }
 
-.post,
-.publication {
-  width: 300px;
-  max-width: 100%;
-  margin: 0 auto 65px;
+.post {
+  margin-bottom: 65px;
 }
 
-.post time,
-.publication .date {
+.post time {
   font-size: 13px;
 }
 
-.post h2,
-.publication h2 {
+.post h2 {
   font-size: 18px;
   font-weight: normal;
   margin: 10px 0;
 }
 
-.post p,
-.publication p {
+.post p {
   margin: 8px 0;
   line-height: 1.5;
 }
 
-.post a,
-.publication a {
-  color: inherit;
+.post a {
+  color: black;
+  text-decoration: none;
 }
 
-/* IMAGES ET VIDÉOS */
+.post a:hover {
+  text-decoration: underline;
+}
 
 .post img,
-.post video,
-.publication img,
-.publication video {
+.post video {
   max-width: 100%;
   height: auto;
-}
-
-.post img,
-.publication img {
-  width: 300px;
-  max-width: 100%;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
 
-  .projets,
-  .frequences {
-    gap: 20px;
+  .projets {
+    gap: 15px;
   }
 
-  .projets a,
-  .frequences a {
-    font-size: 14px;
+  .projets a {
+    font-size: 12px;
   }
 
 }
