@@ -9,38 +9,53 @@
 
 <body>
 
- 
-  <div class="container">
+<div class="container">
+
+  <!-- EN-TÊTE -->
+  <header class="entete">
+
+    <h1>Playa d'Antarctica</h1>
 
     <nav class="projets">
       <a href="../grise-mine/">Grise Mine</a>
-      <a href="../gui.fm/">Gui.fm</a>
+      <a href="../gui-fm/">Gui.fm</a>
       <a href="../villegiature/">Villegiature</a>
     </nav>
- <center><h1>Grise Mine</h1> </center>
-    <main class="feed">
 
-      <article class="post">
+  </header>
 
-        <h2><b>MAP</b> [Single]</h2>
+  <!-- PAGE GRISE MINE -->
+  <main class="feed grise-mine">
 
-<img src="map.jpg" alt="Artwork de MAP" style="width: 300px; max-width: 100%; height: auto;">
-        
-        <audio controls preload="metadata">
-          <source src="map.mp3" type="audio/mpeg">
-          Votre navigateur ne prend pas en charge la lecture audio.
-        </audio>
+    <h1>Grise Mine</h1>
 
-        <p>
-          Reprise d'Helicopter Helicopter<br>
-          Enregistré le 29/12/2026
-        </p>
+    <article class="post">
 
-      </article>
+      <h2>MAP [Single]</h2>
 
-    </main>
+      <img
+        src="images/map.jpg"
+        alt="Pochette MAP"
+        class="map-cover"
+      >
 
-  </div>
+      <audio controls preload="metadata">
+        <source src="images/map.mp3" type="audio/mpeg">
+        Votre navigateur ne prend pas en charge l'audio.
+      </audio>
+
+      <p>
+        Reprise d'Helicopter Helicopter<br>
+        Enregistré le 29/12/2026
+      </p>
+
+      <a href="images/map.mp3" download="map.mp3">Télécharger</a>
+
+    </article>
+
+  </main>
+
+</div>
 
 </body>
 </html>
