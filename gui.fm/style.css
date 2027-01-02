@@ -26,7 +26,7 @@ h1 {
   justify-content: center;
   flex-wrap: wrap;
   gap: 25px;
-  margin-bottom: 80px;
+  margin-bottom: 35px;
 }
 
 .frequence {
@@ -42,6 +42,22 @@ h1 {
 .frequence.active {
   font-weight: bold;
   text-decoration: underline;
+}
+
+/* BANNIÈRE */
+
+.banniere-station {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.banniere-station img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
 }
 
 /* LECTEUR */
@@ -109,7 +125,7 @@ h1 {
   justify-content: center;
   align-items: center;
   gap: 15px;
-  margin-bottom: 80px;
+  margin-bottom: 35px;
   font-size: 13px;
 }
 
@@ -118,12 +134,34 @@ h1 {
   accent-color: black;
 }
 
+/* POCHETTE DU MORCEAU */
+
+.pochette-morceau {
+  text-align: center;
+  margin: 0 auto 45px;
+}
+
+.pochette-morceau[hidden] {
+  display: none;
+}
+
+.pochette-morceau img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 /* PLAYLIST */
 
-.playlist h3 {
-  font-size: 16px;
-  font-weight: normal;
-  margin-bottom: 20px;
+.playlist {
+  margin-top: 35px;
+}
+
+.playlist summary {
+  cursor: pointer;
+  font-size: 15px;
 }
 
 .playlist ul {
@@ -163,10 +201,13 @@ h1 {
 
   .frequences {
     gap: 15px;
-    margin-bottom: 60px;
   }
 
   .commandes {
     gap: 18px;
+  }
+
+  .banniere-station img {
+    max-height: 140px;
   }
 }
