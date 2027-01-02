@@ -190,7 +190,7 @@ function reinitialiserLecteur() {
   audio.removeAttribute("src");
   audio.load();
 
-  titreActuel.textContent = "Aucun morceau";
+  titreActuel.textContent = "Cliquer sur ▶ pour lancer la station";
   lecture.textContent = "▶";
   lecture.setAttribute("aria-label", "Lecture");
 
@@ -240,10 +240,8 @@ function suivantMorceau() {
   if (!total) return;
 
   if (estExplorer()) {
-    // Aléatoire permanent sur EXPLORER
     index = choisirIndexAleatoire(!explorerEnAttente);
   } else {
-    // Lecture dans l'ordre sur les autres stations
     index = (index + 1) % total;
   }
 
@@ -260,7 +258,6 @@ function precedentMorceau() {
   if (!total) return;
 
   if (estExplorer()) {
-    // Aléatoire également avec le bouton précédent
     index = choisirIndexAleatoire(!explorerEnAttente);
   } else {
     index = (index - 1 + total) % total;
@@ -305,14 +302,10 @@ function afficherPlaylist() {
 function mettreAJourCommandes() {
   const explorer = estExplorer();
 
-  // Aléatoire permanent sur EXPLORER
   aleatoire.classList.toggle("active", explorer);
   aleatoire.setAttribute("aria-pressed", String(explorer));
-
-  // Impossible de désactiver l'aléatoire
   aleatoire.disabled = true;
 
-  // Répétition uniquement sur les autres stations
   repeter.disabled = explorer;
 
   if (explorer) {
@@ -343,7 +336,6 @@ function changerStation(nouvelleStation) {
     );
   });
 
-  // Refermer la liste à chaque changement de station
   sectionPlaylist.open = false;
 
   mettreAJourCommandes();
@@ -375,7 +367,6 @@ lecture.addEventListener("click", () => {
     const total = morceaux().length;
     if (!total) return;
 
-    // Premier morceau choisi au hasard
     index = choisirIndexAleatoire();
     explorerEnAttente = false;
 
@@ -398,8 +389,7 @@ precedent.addEventListener("click", precedentMorceau);
 /* BOUTON ALÉATOIRE */
 
 aleatoire.addEventListener("click", () => {
-  // Aléatoire toujours actif sur EXPLORER.
-  // Lecture normale sur les autres stations.
+  // Aléatoire permanent uniquement sur EXPLORER.
 });
 
 /* BOUTON RÉPÉTER */
@@ -456,7 +446,6 @@ volume.addEventListener("input", () => {
 audio.addEventListener("ended", () => {
 
   if (estExplorer()) {
-    // Toujours un nouveau morceau aléatoire
     suivantMorceau();
 
   } else if (modeRepeter) {
@@ -464,7 +453,6 @@ audio.addEventListener("ended", () => {
     jouer();
 
   } else {
-    // Lecture dans l'ordre
     suivantMorceau();
   }
 
