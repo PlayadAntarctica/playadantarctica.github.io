@@ -1,1 +1,162 @@
+/* GENERAL */
 
+body {
+  margin: 0;
+  background: white;
+  color: black;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* EN-TÊTE */
+
+.entete {
+  text-align: center;
+  margin-top: 60px;
+  margin-bottom: 70px;
+}
+
+.entete h1 {
+  font-size: 24px;
+  font-weight: normal;
+  margin: 0 0 60px;
+}
+
+/* LIENS HORIZONTAUX */
+
+.projets {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.projets a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.projets a:hover {
+  text-decoration: underline;
+}
+
+/* FEED PRINCIPAL */
+
+.feed {
+  width: 100%;
+}
+
+.post {
+  margin-bottom: 65px;
+}
+
+.post-contenu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.post-texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.post time {
+  font-size: 13px;
+}
+
+.post h2 {
+  font-size: 18px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.post p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.post a {
+  color: black;
+  text-decoration: none;
+}
+
+.post a:hover {
+  text-decoration: underline;
+}
+
+/* PETITE POCHETTE DU FEED PRINCIPAL */
+
+.post-artwork {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  display: block;
+}
+
+/* IMAGES ET VIDÉOS */
+
+.post img,
+.post video {
+  max-width: 100%;
+}
+
+/* PAGE GRISE MINE */
+
+.grise-mine > h1 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 40px;
+}
+
+.grise-mine .post {
+  width: 300px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grise-mine .map-cover {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0 5px;
+}
+
+.grise-mine audio {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+}
+
+.grise-mine .post h2 {
+  margin: 0 0 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .projets {
+    gap: 15px;
+  }
+
+  .projets a {
+    font-size: 12px;
+  }
+
+  .post-contenu {
+    gap: 12px;
+  }
+
+}
