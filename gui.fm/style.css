@@ -164,10 +164,20 @@ h1 {
   font-size: 15px;
 }
 
-.playlist ul {
+/* RECTANGLE DÉROULANT */
+
+.playlist[open] ul {
+  border: 2px solid black;
+  padding: 15px;
+  margin-top: 15px;
+
+  height: 250px;
+  overflow-y: auto;
+
   list-style: none;
-  padding: 0;
 }
+
+/* MORCEAUX */
 
 .playlist li {
   margin-bottom: 12px;
