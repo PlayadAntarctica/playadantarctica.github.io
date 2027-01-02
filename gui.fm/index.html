@@ -16,20 +16,20 @@
   <!-- FRÉQUENCES -->
   <nav class="frequences" aria-label="Fréquences radio">
 
-    <button class="frequence active" data-station="expos">
-      88.0 EXP-OS
+    <button class="frequence active" data-station="explorer">
+      26.19 𝙀𝙓𝙋𝙇𝙊𝙍𝙀𝙍
     </button>
 
     <button class="frequence" data-station="nostalgui">
-      91.19 NOSTALGUI
+      91.19 𝐍𝐎𝐒𝐓𝐀𝐋𝐆𝐔𝐈
     </button>
 
     <button class="frequence" data-station="poopoo">
-      94.7 POOPOO
+      99.99 ᑭOOᑭOO
     </button>
 
-    <button class="frequence" data-station="mashhitup">
-      101.2 MASH HIT UP
+    <button class="frequence" data-station="puzzle">
+      101.00 ＰＵＺＺＬＥ
     </button>
 
   </nav>
@@ -37,7 +37,7 @@
   <!-- LECTEUR -->
   <section class="lecteur">
 
-    <p id="station-actuelle">88.0 MHz / EXP-OS</p>
+    <p id="station-actuelle">26.19 MHz / 𝙀𝙓𝙋𝙇𝙊𝙍𝙀𝙍</p>
 
     <h2 id="titre-actuel">Aucun morceau</h2>
 
@@ -65,7 +65,7 @@
   </section>
 
   <!-- PLAYLIST -->
-  <section class="playlist">
+  <section class="playlist" id="section-playlist">
 
     <h3>Liste des morceaux</h3>
 
@@ -79,13 +79,15 @@
 
 <script>
 
+/* STATIONS */
+
 const stations = {
 
-  expos: {
-    nom: "88.0 MHz / EXP-OS",
+  explorer: {
+    nom: "26.19 MHz / 𝙀𝙓𝙋𝙇𝙊𝙍𝙀𝙍",
     morceaux: [
       { titre: "Guy Sanchez - Chambre 46", fichier: "expos-46.mp3" },
-       { titre: "Guicher - Mon chéri", fichier: "guicher-moncheri.mp3" },
+      { titre: "Guicher - Mon chéri", fichier: "guicher-moncheri.mp3" },
       { titre: "Guicher - Python", fichier: "guicher-python.mp3" },
       { titre: "Guicher - Super Coup", fichier: "guicher-supercoup.mp3" },
       { titre: "Pouvoir Psychique - Invasion", fichier: "expos-invasion.mp3" },
@@ -95,300 +97,4 @@ const stations = {
       { titre: "Discipleen - whatcanweeddo", fichier: "discipleen-whatcanweeddo.mp3" },
       { titre: "Discipleen - Embrouille à la salle de jeux", fichier: "discipleen-embrouille.mp3" },
       { titre: "Discipleen - Self control", fichier: "discipleen-selfcontrol.mp3" },
-      { titre: "Prawn Cracker - 669", fichier: "prawncracker-669.mp3" }
-    ]
-  },
-
-  nostalgui: {
-    nom: "91.19 MHz / NOSTALGUI",
-    morceaux: [
-      { titre: "YöM - Vasistas (Wast is das)", fichier: "yom-vasistas.mp3" },
-      { titre: "YöM - Soupir", fichier: "yom-soupir.mp3" },
-      { titre: "G&TE - Sandbox", fichier: "g&te-sandbox.mp3" },
-      { titre: "G&TE - No dinero", fichier: "g&te-nodinero.mp3" },
-      { titre: "RyuJ & GUI - Bulle", fichier: "ryujgui-bulle.mp3" },
-     { titre: "RyuJ & GUI - Bulle (OTC Remix)", fichier: "ryujgui-bulleotc.mp3" },
-      { titre: "GUI - Anxiété", fichier: "yom-anxiete.mp3" },
-      { titre: "GUI - La tête sous l'eau (Guillotine)", fichier: "yom-latetesousleau.mp3" },
-      { titre: "GUI - Pingouineries (Interlude)", fichier: "yom-pingouineries.mp3" },
-      { titre: "GUI - Jour n°11744 (Aquatique intérimaire)", fichier: "yom-journ11744.mp3" },
-      { titre: "GUI - Oiseau de malheur", fichier: "yom-oiseaudemalheur.mp3" }
-    ]
-  },
-
-  poopoo: {
-    nom: "94.7 MHz / POOPOO",
-    morceaux: [
-      { titre: "Bootleg 1", fichier: "audio/bootlegs/morceau1.mp3" }
-    ]
-  },
-
-  mashhitup: {
-    nom: "101.2 MHz / MASH HIT UP",
-    morceaux: [
-      { titre: "Mixtape 1", fichier: "audio/mixtapes/mix1.mp3" }
-    ]
-  }
-
-};
-
-const audio = document.getElementById("audio");
-const titreActuel = document.getElementById("titre-actuel");
-const stationActuelle = document.getElementById("station-actuelle");
-const liste = document.getElementById("liste-morceaux");
-
-const lecture = document.getElementById("lecture");
-const precedent = document.getElementById("precedent");
-const suivant = document.getElementById("suivant");
-const repeter = document.getElementById("repeter");
-const aleatoire = document.getElementById("aleatoire");
-
-const progression = document.getElementById("progression");
-const tempsActuel = document.getElementById("temps-actuel");
-const duree = document.getElementById("duree");
-const volume = document.getElementById("volume");
-
-let station = "expos";
-let index = 0;
-let modeAleatoire = false;
-let modeRepeter = false;
-let exposEnAttente = true;
-
-function morceaux() {
-  return stations[station].morceaux;
-}
-
-function chargerMorceau() {
-  const piste = morceaux()[index];
-
-  audio.pause();
-  lecture.textContent = "▶";
-
-  if (!piste) {
-    audio.removeAttribute("src");
-    audio.load();
-    titreActuel.textContent = "Aucun morceau";
-    progression.value = 0;
-    tempsActuel.textContent = "0:00";
-    duree.textContent = "0:00";
-    afficherPlaylist();
-    return;
-  }
-
-  audio.src = piste.fichier;
-  titreActuel.textContent = piste.titre;
-
-  progression.value = 0;
-  tempsActuel.textContent = "0:00";
-  duree.textContent = "0:00";
-
-  afficherPlaylist();
-}
-
-function jouer() {
-  if (!audio.getAttribute("src")) return;
-
-  audio.play().catch(() => {
-    lecture.textContent = "▶";
-  });
-}
-
-function pause() {
-  audio.pause();
-}
-
-function suivantMorceau() {
-  const total = morceaux().length;
-  if (!total) return;
-
-  if (modeAleatoire && total > 1) {
-    let nouveauIndex;
-
-    do {
-      nouveauIndex = Math.floor(Math.random() * total);
-    } while (nouveauIndex === index);
-
-    index = nouveauIndex;
-  } else {
-    index = (index + 1) % total;
-  }
-
-  exposEnAttente = false;
-  chargerMorceau();
-  jouer();
-}
-
-function precedentMorceau() {
-  const total = morceaux().length;
-  if (!total) return;
-
-  index = (index - 1 + total) % total;
-
-  exposEnAttente = false;
-  chargerMorceau();
-  jouer();
-}
-
-function afficherPlaylist() {
-  liste.innerHTML = "";
-
-  morceaux().forEach((piste, i) => {
-    const li = document.createElement("li");
-    const bouton = document.createElement("button");
-
-    bouton.textContent = piste.titre;
-
-    if (!exposEnAttente && i === index) {
-      bouton.classList.add("actif");
-    }
-
-    bouton.addEventListener("click", () => {
-      index = i;
-      exposEnAttente = false;
-      chargerMorceau();
-      jouer();
-    });
-
-    li.appendChild(bouton);
-    liste.appendChild(li);
-  });
-}
-
-function changerStation(nouvelleStation) {
-  station = nouvelleStation;
-  index = 0;
-
-  exposEnAttente = (station === "expos");
-
-  stationActuelle.textContent = stations[station].nom;
-
-  document.querySelectorAll(".frequence").forEach(bouton => {
-    bouton.classList.toggle(
-      "active",
-      bouton.dataset.station === station
-    );
-  });
-
-  if (exposEnAttente) {
-    audio.pause();
-    audio.removeAttribute("src");
-    audio.load();
-
-    titreActuel.textContent = "Aucun morceau";
-    lecture.textContent = "▶";
-
-    progression.value = 0;
-    tempsActuel.textContent = "0:00";
-    duree.textContent = "0:00";
-
-    afficherPlaylist();
-  } else {
-    chargerMorceau();
-  }
-}
-
-function formaterTemps(secondes) {
-  if (!Number.isFinite(secondes)) return "0:00";
-
-  const minutes = Math.floor(secondes / 60);
-  const reste = Math.floor(secondes % 60);
-
-  return minutes + ":" + String(reste).padStart(2, "0");
-}
-
-/* COMMANDES */
-
-lecture.addEventListener("click", () => {
-  if (exposEnAttente && station === "expos") {
-    const total = morceaux().length;
-
-    if (!total) return;
-
-    index = Math.floor(Math.random() * total);
-    exposEnAttente = false;
-
-    chargerMorceau();
-    jouer();
-
-  } else if (audio.paused) {
-    jouer();
-  } else {
-    pause();
-  }
-});
-
-suivant.addEventListener("click", suivantMorceau);
-precedent.addEventListener("click", precedentMorceau);
-
-aleatoire.addEventListener("click", () => {
-  modeAleatoire = !modeAleatoire;
-  aleatoire.classList.toggle("active", modeAleatoire);
-  aleatoire.setAttribute("aria-pressed", String(modeAleatoire));
-});
-
-repeter.addEventListener("click", () => {
-  modeRepeter = !modeRepeter;
-  repeter.classList.toggle("active", modeRepeter);
-  repeter.setAttribute("aria-pressed", String(modeRepeter));
-});
-
-/* AUDIO */
-
-audio.addEventListener("play", () => {
-  lecture.textContent = "❚❚";
-  lecture.setAttribute("aria-label", "Pause");
-});
-
-audio.addEventListener("pause", () => {
-  lecture.textContent = "▶";
-  lecture.setAttribute("aria-label", "Lecture");
-});
-
-audio.addEventListener("loadedmetadata", () => {
-  duree.textContent = formaterTemps(audio.duration);
-});
-
-audio.addEventListener("timeupdate", () => {
-  tempsActuel.textContent = formaterTemps(audio.currentTime);
-
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    progression.value = (audio.currentTime / audio.duration) * 100;
-  }
-});
-
-progression.addEventListener("input", () => {
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime = (progression.value / 100) * audio.duration;
-  }
-});
-
-volume.addEventListener("input", () => {
-  audio.volume = Number(volume.value);
-});
-
-audio.addEventListener("ended", () => {
-  if (modeRepeter) {
-    audio.currentTime = 0;
-    jouer();
-  } else {
-    suivantMorceau();
-  }
-});
-
-/* FRÉQUENCES */
-
-document.querySelectorAll(".frequence").forEach(bouton => {
-  bouton.addEventListener("click", () => {
-    changerStation(bouton.dataset.station);
-  });
-});
-
-/* INITIALISATION */
-
-audio.volume = Number(volume.value);
-changerStation("expos");
-
-</script>
-
-</body>
-</html>
+      { titre:
