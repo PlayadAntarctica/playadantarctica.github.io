@@ -34,7 +34,7 @@
 
   </nav>
 
-  <!-- BANNIÈRE DE LA STATION -->
+  <!-- BANNIÈRE -->
   <div class="banniere-station">
     <img id="image-station" src="explorer.png" alt="Bannière EXPLORER">
   </div>
@@ -67,14 +67,14 @@
       <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
     </div>
 
-    <!-- POCHETTE DU MORCEAU -->
+    <!-- POCHETTE -->
     <div class="pochette-morceau" id="bloc-pochette" hidden>
       <img id="image-morceau" alt="Pochette du morceau">
     </div>
 
   </section>
 
-  <!-- LISTE DES MORCEAUX DÉROULANTE -->
+  <!-- PLAYLIST -->
   <details class="playlist" id="section-playlist">
     <summary>Liste des morceaux</summary>
     <ul id="liste-morceaux"></ul>
@@ -188,9 +188,10 @@ let index = 0;
 let explorerEnAttente = true;
 let modeRepeter = false;
 
-let morceauxRestants = [];
-let historiqueExplorer = [];
-let positionHistorique = -1;
+/* ORDRE DE LECTURE EXPLORER */
+
+let ordreExplorer = [];
+let positionExplorer = -1;
 
 /* FONCTIONS */
 
@@ -225,7 +226,7 @@ function afficherPochette() {
   blocPochette.hidden = false;
 }
 
-/* MÉLANGER UNE LISTE */
+/* MÉLANGE FISHER-YATES */
 
 function melangerListe(listeIndices) {
   const resultat = [...listeIndices];
@@ -238,30 +239,69 @@ function melangerListe(listeIndices) {
   return resultat;
 }
 
-/* NOUVEAU CYCLE EXPLORER */
+/* NOUVEAU CYCLE */
 
 function nouveauCycleExplorer(dernierIndex = -1) {
   const total = stations.explorer.morceaux.length;
 
   const indices = Array.from({ length: total }, (_, i) => i);
-  morceauxRestants = melangerListe(indices);
+  ordreExplorer = melangerListe(indices);
 
-  if (
-    total > 1 &&
-    morceauxRestants[morceauxRestants.length - 1] === dernierIndex
-  ) {
-    const premier = morceauxRestants[0];
-    morceauxRestants[0] = morceauxRestants[morceauxRestants.length - 1];
-    morceauxRestants[morceauxRestants.length - 1] = premier;
+  if (total > 1 && ordreExplorer[0] === dernierIndex) {
+    [ordreExplorer[0], ordreExplorer[1]] =
+      [ordreExplorer[1], ordreExplorer[0]];
   }
+
+  positionExplorer = -1;
 }
 
-function tirerMorceauExplorer() {
-  if (morceauxRestants.length === 0) {
-    nouveauCycleExplorer(index);
+/* MORCEAU SUIVANT */
+
+function suivantMorceau() {
+  const total = morceaux().length;
+  if (!total) return;
+
+  if (estExplorer()) {
+    if (positionExplorer + 1 >= ordreExplorer.length) {
+      nouveauCycleExplorer(index);
+    }
+
+    positionExplorer++;
+    index = ordreExplorer[positionExplorer];
+    explorerEnAttente = false;
+  } else {
+    index = (index + 1) % total;
   }
 
-  return morceauxRestants.pop();
+  chargerMorceau();
+  jouer();
+}
+
+/* MORCEAU PRÉCÉDENT */
+
+function precedentMorceau() {
+  const total = morceaux().length;
+  if (!total) return;
+
+  if (estExplorer()) {
+    if (explorerEnAttente) {
+      suivantMorceau();
+      return;
+    }
+
+    if (positionExplorer > 0) {
+      positionExplorer--;
+      index = ordreExplorer[positionExplorer];
+    } else {
+      audio.currentTime = 0;
+      return;
+    }
+  } else {
+    index = (index - 1 + total) % total;
+  }
+
+  chargerMorceau();
+  jouer();
 }
 
 /* RÉINITIALISATION */
@@ -322,65 +362,6 @@ function pause() {
   audio.pause();
 }
 
-/* HISTORIQUE */
-
-function enregistrerHistorique(indexMorceau) {
-  historiqueExplorer = historiqueExplorer.slice(0, positionHistorique + 1);
-  historiqueExplorer.push(indexMorceau);
-  positionHistorique = historiqueExplorer.length - 1;
-}
-
-/* SUIVANT */
-
-function suivantMorceau() {
-  const total = morceaux().length;
-  if (!total) return;
-
-  if (estExplorer()) {
-    if (positionHistorique < historiqueExplorer.length - 1) {
-      positionHistorique++;
-      index = historiqueExplorer[positionHistorique];
-    } else {
-      index = tirerMorceauExplorer();
-      enregistrerHistorique(index);
-    }
-
-    explorerEnAttente = false;
-  } else {
-    index = (index + 1) % total;
-  }
-
-  chargerMorceau();
-  jouer();
-}
-
-/* PRÉCÉDENT */
-
-function precedentMorceau() {
-  const total = morceaux().length;
-  if (!total) return;
-
-  if (estExplorer()) {
-    if (explorerEnAttente) {
-      suivantMorceau();
-      return;
-    }
-
-    if (positionHistorique > 0) {
-      positionHistorique--;
-      index = historiqueExplorer[positionHistorique];
-    } else {
-      audio.currentTime = 0;
-      return;
-    }
-  } else {
-    index = (index - 1 + total) % total;
-  }
-
-  chargerMorceau();
-  jouer();
-}
-
 /* PLAYLIST */
 
 function afficherPlaylist() {
@@ -402,16 +383,17 @@ function afficherPlaylist() {
       if (estExplorer()) {
         explorerEnAttente = false;
 
-        if (morceauxRestants.length === 0 &&
-            historiqueExplorer.length === 0) {
-          nouveauCycleExplorer();
+        /* PLACER LE MORCEAU CHOISI À LA POSITION ACTUELLE */
+
+        const positionDansOrdre = ordreExplorer.indexOf(index);
+
+        if (positionDansOrdre !== -1) {
+          ordreExplorer.splice(positionDansOrdre, 1);
         }
 
-        morceauxRestants = morceauxRestants.filter(
-          numero => numero !== index
-        );
+        positionExplorer++;
 
-        enregistrerHistorique(index);
+        ordreExplorer.splice(positionExplorer, 0, index);
       }
 
       chargerMorceau();
@@ -466,10 +448,7 @@ function changerStation(nouvelleStation) {
   mettreAJourCommandes();
 
   if (estExplorer()) {
-    historiqueExplorer = [];
-    positionHistorique = -1;
     nouveauCycleExplorer();
-
     reinitialiserLecteur();
     afficherPlaylist();
   } else {
@@ -492,14 +471,7 @@ function formaterTemps(secondes) {
 
 lecture.addEventListener("click", () => {
   if (estExplorer() && explorerEnAttente) {
-    if (!morceaux().length) return;
-
-    index = tirerMorceauExplorer();
-    enregistrerHistorique(index);
-    explorerEnAttente = false;
-
-    chargerMorceau();
-    jouer();
+    suivantMorceau();
   } else if (audio.paused) {
     jouer();
   } else {
