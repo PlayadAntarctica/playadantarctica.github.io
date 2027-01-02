@@ -58,6 +58,18 @@ body {
   margin-bottom: 65px;
 }
 
+.post-contenu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.post-texte {
+  flex: 1;
+  min-width: 0;
+}
+
 .post time {
   font-size: 13px;
 }
@@ -82,10 +94,20 @@ body {
   text-decoration: underline;
 }
 
+/* POCHETTE */
+
+.post-artwork {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  display: block;
+}
+
+/* IMAGES ET VIDÉOS */
+
 .post img,
 .post video {
   max-width: 100%;
-  height: auto;
 }
 
 /* MOBILE */
@@ -98,6 +120,10 @@ body {
 
   .projets a {
     font-size: 12px;
+  }
+
+  .post-contenu {
+    gap: 12px;
   }
 
 }
